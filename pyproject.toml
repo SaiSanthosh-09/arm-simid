@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "armsimid"
+version = "0.1.0"
+description = "Sim-to-real system identification and benchmarking pipeline for a robot manipulator (MuJoCo, ROS2)"
+requires-python = ">=3.10"
+dependencies = ["mujoco>=3.1", "numpy", "scipy", "pandas", "pyarrow", "pyyaml", "matplotlib"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+armsimid = "armsimid.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

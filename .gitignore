@@ -1,0 +1,12 @@
+__pycache__/
+*.egg-info/
+.venv/
+/third_party/
+/data/
+/results/
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+*.bag
+*.db3
+*.mcap

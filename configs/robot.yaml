@@ -1,0 +1,32 @@
+# Robot, controller, nominal model, and the (hidden) real-plant generator.
+model:
+  menagerie_dir: third_party/mujoco_menagerie
+  xml: franka_emika_panda/panda_nohand.xml
+  ee_site: attachment_site
+  n_joints: 7
+
+control:
+  rate_hz: 500                 # must equal 1/model timestep (0.002 s)
+  kp: [400, 400, 400, 400, 150, 100, 50]
+  kd: [40, 40, 40, 40, 15, 10, 5]
+  tau_limit: [87, 87, 87, 87, 12, 12, 12]
+  gravity_comp: true           # uses the controller's own (nominal) model
+
+# Engineer's datasheet/CAD guess. This is what the sim starts with.
+nominal:
+  damping: [3.0, 3.0, 3.0, 3.0, 2.0, 2.0, 1.0]
+  frictionloss: [1.0, 1.0, 1.0, 1.0, 0.6, 0.6, 0.4]
+  armature: [0.15, 0.15, 0.15, 0.15, 0.10, 0.10, 0.10]
+
+# Generator for the "real" robot. The result is written to data/hidden/ and is
+# only read by (a) the collect step and (b) the final evaluation. Sysid never sees it.
+real:
+  seed: 1234
+  scale_range:
+    damping: [0.4, 2.2]
+    frictionloss: [0.4, 2.2]
+    armature: [0.7, 1.6]
+  latency_steps: 3             # 3 x 2 ms = 6 ms command latency
+  noise:
+    q_std: 2.0e-4
+    dq_std: 2.0e-3

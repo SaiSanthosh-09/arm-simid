@@ -1,0 +1,11 @@
+seed: 0
+episodes: 50
+episode_s: 3.0
+tolerance_m: 0.003
+hold_s: 0.2
+target_spread_rad: 0.6
+min_target_dist_m: 0.12
+ik:
+  gain: 6.0          # task-space proportional gain [1/s]
+  damping: 0.05      # damped least squares lambda
+  vmax: 1.0          # max EE speed [m/s]
