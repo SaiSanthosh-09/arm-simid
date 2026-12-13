@@ -26,7 +26,7 @@ flowchart LR
     SN --> LN[logger_node / rosbag2]
   end
   LN --> ING
-  CN --> J[jitter CSV] --> JP[jitter-plot<br/>normal vs PREEMPT_RT, idle vs load]
+  CN --> J[jitter CSV] --> JP[jitter-plot<br/>default vs SCHED_FIFO, idle vs load]
 ```
 
 ## Key design decisions
